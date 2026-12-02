@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Iqra — Preferences</title><style>
+:root{--bg:#cbdce1;--page:#e9eff1;--card:#fff;--ink:#17302f;--muted:#5d7273;--teal:#0b5a52;--navy:#17403f;--on:#fff;--blue:#1479d8;--line:#9db4b8;--warn:#fff1c9;--warnline:#b88a12;--bad:#a63d2f;--maroon:#8a3b3b}
+:root.hc{--bg:#000;--page:#111;--card:#000;--ink:#fff;--muted:#fff;--teal:#ffe600;--navy:#000;--blue:#6cc2ff;--line:#fff;--warn:#000;--warnline:#ffe600;--bad:#ff9d9d;--maroon:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.phone{width:100%;max-width:390px;min-height:760px;background:var(--bg);border-radius:20px;border:1px solid var(--line);position:relative;display:flex;flex-direction:column;overflow:hidden}
+.scroll{padding:16px 20px;flex:1}
+.logo{text-align:center}.logo svg{width:64px;height:auto}
+h2{font-size:17px;margin:18px 0 12px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pb{background:var(--card);border:3px solid transparent;border-radius:24px;padding:14px 12px;min-height:52px;font-size:15px}
+.pb[aria-pressed="true"],.pb[aria-checked="true"]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+:root.hc .pb[aria-pressed="true"],:root.hc .pb[aria-checked="true"]{color:#000}
+:root.hc .pb{border-color:#fff}
+.dark{background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:4px;padding:11px 22px}
+:root.hc .dark{border-color:#fff}
+.sec.hint{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:6px 10px}
+#banner{display:none;background:var(--warn);border:2px solid var(--warnline);border-radius:12px;padding:9px 12px;font-size:13px;margin:10px 0}
+#banner.on{display:block}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin:6px 0}
+.modal{display:none;position:absolute;inset:0;background:rgba(40,55,58,.7);align-items:center;justify-content:center;padding:24px;z-index:5}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:28px;padding:24px 20px;text-align:center;width:100%}
+.ok{width:54px;height:54px;border-radius:50%;background:var(--teal);color:var(--card);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+nav{display:flex;justify-content:space-around;padding:14px 10px;font-weight:700;background:var(--bg);border-top:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:4px 8px}nav a.on{color:var(--blue)}
+aside{width:100%;max-width:310px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}
+aside h2{margin:0 0 8px}
+.stat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:2px 10px}.pill.on{border-color:var(--warnline);background:var(--warn);font-weight:700}
+#log{list-style:none;margin:0 0 10px;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#log li{padding:7px 9px;border-bottom:1px solid var(--line)}#log small{display:block;color:var(--muted)}
+.tools{display:flex;gap:8px}.tools button{flex:1;border:2px solid var(--line);background:transparent;border-radius:8px;padding:8px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.roles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.roles .pb{min-width:140px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.pb.full[aria-pressed="false"]{opacity:.55}.go{background:var(--teal);color:var(--on);border:0;border-radius:22px;padding:11px 24px;font-weight:600}:root.hc .go{color:#000}</style></head><body><div class="phone" id="phone"><div class="scroll"><div class="logo" role="img" aria-label="Iqra logo"><svg viewBox="0 0 130 80"><path d="M65 72 Q35 58 8 66 L8 30 Q35 22 65 36 Z" fill="#6fa593" stroke="#0b5a52" stroke-width="3"/><path d="M65 72 Q95 58 122 66 L122 30 Q95 22 65 36 Z" fill="#6fa593" stroke="#0b5a52" stroke-width="3"/><text x="65" y="40" text-anchor="middle" font-size="26" fill="#0b5a52" font-family="serif">اقرأ</text><path d="M72 4 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#d9a93b"/></svg></div>
+<div id="banner" role="status"></div>
+<div class="sec" id="s1"><h2 id="h1">What best describes you?</h2><div class="roles" role="radiogroup" aria-labelledby="h1" id="roles"></div></div>
+<div class="sec" id="s2"><h2 id="h2">What categories interest you the most?</h2><div class="g2" id="gen"></div></div>
+<div class="err" id="e" role="alert"></div>
+<div class="foot"><span id="cnt">Select up to 3 genres</span><button class="go" id="go">connect</button></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><div class="ok" aria-hidden="true">✓</div><b id="mt">You’re all set</b><p id="mp" style="margin:6px 0"></p><button class="go" id="done">Continue</button></div></div></div><aside><h2>Live friction log</h2>
+<div class="stat"><span class="pill">Errors: <b id="sE">0</b></span><span class="pill">Hesitations: <b id="sH">0</b></span><span class="pill" id="pS">Simplified: off</span><span class="pill" id="pC">Contrast: off</span></div>
+<ul id="log"><li>Nothing yet. Tap 4 genres, or press connect with nothing chosen, or wait 6 seconds.</li></ul>
+<div class="tools"><button id="hcBtn" aria-pressed="false">High contrast</button><button id="reset">Reset demo</button></div>
+<p style="color:var(--muted)">3 errors shorten the genre list. 5 signals (errors and hesitations) turn on high contrast.</p></aside><div class="sr" id="live" aria-live="polite"></div><script>
+const CFG={dwellMs:6000,simplifyAt:3,contrastAt:5,rageClicks:3,rageMs:1200};
+const S={errors:0,hes:0,simple:false,hc:false,t0:Date.now()};
+const $=s=>document.querySelector(s);
+function say(t){$('#live').textContent=t}
+function log(type,msg){const ul=$('#log');if(!S.lg){ul.innerHTML='';S.lg=1}
+ const li=document.createElement('li');li.innerHTML='<b></b><small></small>';li.firstChild.textContent=msg;
+ li.lastChild.textContent=type+' · '+((Date.now()-S.t0)/1000).toFixed(1)+'s after page load';ul.prepend(li)}
+function banner(t){const b=$('#banner');b.textContent=t;b.classList.add('on');say(t)}
+function sync(){$('#sE').textContent=S.errors;$('#sH').textContent=S.hes;
+ $('#pS').textContent='Simplified: '+(S.simple?'on':'off');$('#pS').classList.toggle('on',S.simple);
+ $('#pC').textContent='Contrast: '+(S.hc?'on':'off');$('#pC').classList.toggle('on',S.hc);$('#hcBtn').setAttribute('aria-pressed',S.hc)}
+function setContrast(on,auto){S.hc=on;document.documentElement.classList.toggle('hc',on);sync();
+ if(on&&auto){log('Accessibility','High contrast switched on automatically');banner('We switched to high contrast to make this easier to read. Turn it off in the log panel.')}}
+function check(){
+ if(!S.simple&&S.errors>=CFG.simplifyAt){S.simple=true;sync();onSimplify()}
+ if(!S.hc&&S.errors+S.hes>=CFG.contrastAt)setContrast(true,true)}
+function err(m){S.errors++;log('Error',m);sync();check()}
+function hesitate(label){S.hes++;log('Friction','Dwell time exceeded: '+label+' ('+CFG.dwellMs/1000+'s)');sync();check()}
+function dwell(label,fire){let t=null;return{arm(){clearTimeout(t);t=setTimeout(()=>{hesitate(label);fire()},CFG.dwellMs)},stop(){clearTimeout(t)}}}
+const taps=[];document.addEventListener('click',e=>{const n=Date.now();taps.push({t:n,x:e.clientX,y:e.clientY});
+ while(taps.length&&n-taps[0].t>CFG.rageMs)taps.shift();
+ if(taps.filter(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<40).length>=CFG.rageClicks){taps.length=0;err('Rapid repeated taps detected (possible frustration)')}},true);
+$('#hcBtn').addEventListener('click',()=>setContrast(!S.hc,false));
+$('#reset').addEventListener('click',()=>location.reload());
+
+const R=['Reader 📖','Writer ✍️','Reader &amp; Writer 📚'].map(x=>x.replace('&amp;','&'));
+const G=['Self Development 🌱','Technology 💻','Fiction ✨','Romance 🖤','Science 🔬','Poetry 🪶','History 🏛️','Business 💼','Education 🎓','Biography 👤'];
+const LATE=['History 🏛️','Business 💼','Education 🎓','Biography 👤'];
+let role=null;const picked=new Set();
+function mk(txt,attrs){const b=document.createElement('button');b.type='button';b.className='pb';b.textContent=txt;for(const k in attrs)b.setAttribute(k,attrs[k]);return b}
+R.forEach(r=>{const b=mk(r,{role:'radio','aria-checked':'false'});b.onclick=()=>{role=r;document.querySelectorAll('#roles .pb').forEach(x=>x.setAttribute('aria-checked',x===b));$('#s1').classList.remove('hint');$('#e').textContent='';rearm()};$('#roles').append(b)});
+G.forEach(g=>{const b=mk(g,{'aria-pressed':'false'});b.dataset.g=g;b.onclick=()=>{
+ if(picked.has(g)){picked.delete(g)}else if(picked.size>=3){err('Tried to pick a 4th genre (limit is 3)');$('#e').textContent='You can choose up to 3. Tap one you picked to remove it.';$('#cnt').textContent='3 of 3 selected';return}else picked.add(g);
+ $('#e').textContent='';$('#s2').classList.remove('hint');paint();rearm()};$('#gen').append(b)});
+function paint(){document.querySelectorAll('#gen .pb').forEach(b=>{const on=picked.has(b.dataset.g);b.setAttribute('aria-pressed',on);b.classList.toggle('full',picked.size>=3)});
+ $('#cnt').textContent=picked.size?picked.size+' of 3 selected':'Select up to 3 genres'}
+function onSimplify(){document.querySelectorAll('#gen .pb').forEach(b=>{if(LATE.includes(b.dataset.g)&&!picked.has(b.dataset.g))b.style.display='none'});
+ log('Adaptation','Genre list shortened from 10 to 6 options after '+S.errors+' errors');banner('We’ve shortened the list. You can still pick up to 3.')}
+const dw=dwell('choosing a role or genre',()=>{const t=!role?$('#s1'):$('#s2');t.classList.add('hint');log('Adaptation','Highlighted the next unanswered question');say('Not sure? Pick whatever feels closest. You can change it later.')});
+function rearm(){(!role||!picked.size)?dw.arm():dw.stop()}
+dw.arm();
+$('#go').onclick=()=>{
+ if(!role){err('Tried to continue without choosing a role');$('#e').textContent='Choose what best describes you.';$('#s1').classList.add('hint');return}
+ if(!picked.size){err('Tried to continue without choosing a genre');$('#e').textContent='Choose at least 1 genre.';$('#s2').classList.add('hint');return}
+ dw.stop();$('#mp').textContent=role.split(' ')[0]+' · '+[...picked].map(x=>x.split(' ')[0]).join(', ');$('#modal').classList.add('on');$('#done').focus();log('Success','Preferences saved')};
+$('#done').onclick=()=>$('#modal').classList.remove('on');
+sync();
+</script></body></html>

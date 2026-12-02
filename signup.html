@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iqra اقرأ — Join the library</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<style>
+:root{--bg:#f6f4ef;--card:#fffefb;--ink:#1d2b24;--muted:#5b6a62;--line:#cfd6cf;--accent:#1f5c47;--accent-ink:#fff;--bad:#a63d2f;--warn:#fff1c9;--warnline:#b88a12}
+@media (prefers-color-scheme:dark){:root:not(.hc){--bg:#141a17;--card:#1c2420;--ink:#eef2ee;--muted:#a3b2a9;--line:#34443c;--accent:#6fcf9f;--accent-ink:#0b1410;--bad:#ff8f7e;--warn:#3a3114;--warnline:#e0b94a}}
+:root.hc{--bg:#000;--card:#000;--ink:#fff;--muted:#fff;--line:#fff;--accent:#ffe600;--accent-ink:#000;--bad:#ff9d9d;--warn:#000;--warnline:#ffe600}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Iowan Old Style",serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+header b{font-size:22px}
+header nav{font-family:system-ui,sans-serif;font-size:15px;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;max-width:1000px;margin:0 auto;padding:32px 20px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.f{margin-bottom:18px;transition:opacity .3s}
+label{display:block;font-family:system-ui,sans-serif;font-size:15px;font-weight:600;margin-bottom:5px}
+input,select{width:100%;font:inherit;padding:11px 12px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:4px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.f.bad input{border-color:var(--bad)}
+.f.hint{background:var(--warn);border-left:5px solid var(--warnline);padding:10px 12px;margin-left:-12px;margin-right:-12px;border-radius:3px}
+.msg{font-family:system-ui,sans-serif;font-size:14px;color:var(--bad);min-height:0;margin-top:4px}
+.rules{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);margin:6px 0 0;padding-left:18px;display:none}
+.f.strict .rules{display:block}
+.opt{transition:all .3s}
+.simple .opt{display:none}
+button{font:600 16px system-ui,sans-serif;padding:12px 22px;border-radius:4px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#banner{display:none;font-family:system-ui,sans-serif;font-size:15px;background:var(--warn);border:2px solid var(--warnline);padding:10px 14px;border-radius:4px;margin-bottom:16px}
+#banner.on{display:block}
+aside{font-family:system-ui,sans-serif;font-size:14px}
+aside h2{font-size:16px;margin:0 0 8px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:3px 11px;background:var(--card)}
+.pill.on{border-color:var(--warnline);background:var(--warn);font-weight:600}
+#log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+#log li{padding:8px 10px;border-bottom:1px solid var(--line)}
+#log li small{color:var(--muted);display:block}
+#log li.empty{color:var(--muted)}
+.done{display:none;padding:18px;border:2px solid var(--accent);border-radius:6px;margin-top:16px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header><b>Iqra اقرأ</b><nav>Home · Library · Book Club · Profile</nav></header>
+<main>
+<section>
+<h1>Join the library</h1>
+<p class="sub">Free to join. Keep every book you borrow.</p>
+<div id="banner" role="status"></div>
+<form id="signup" novalidate>
+  <div class="f" data-field="name"><label for="name">Full name</label><input id="name" autocomplete="name"><div class="msg"></div></div>
+  <div class="f" data-field="email"><label for="email">Email</label><input id="email" type="email" autocomplete="email"><div class="msg"></div></div>
+  <div class="f" data-field="password"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password"><div class="msg"></div>
+    <ul class="rules"><li>At least 8 characters</li><li>At least one number</li></ul></div>
+  <div class="f" data-field="confirm"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password"><div class="msg"></div></div>
+  <div class="f opt"><label for="dob">Date of birth (optional)</label><input id="dob" type="date" autocomplete="bday"></div>
+  <div class="f" data-field="terms"><label style="font-weight:400"><input type="checkbox" id="terms" style="width:auto;margin-right:8px">I agree to the terms and conditions</label><div class="msg"></div></div>
+  <div class="row"><button type="submit">Create my account</button><button type="button" class="ghost" id="hcBtn" aria-pressed="false">High contrast</button><button type="button" class="ghost" id="reset">Reset demo</button></div>
+</form>
+<div class="done" id="done" role="status">Welcome to Iqra. Your account is ready.</div>
+</section>
+<aside>
+  <h2>Live friction log</h2>
+  <div class="stat"><span class="pill">Errors: <b id="sE">0</b></span><span class="pill">Hesitations: <b id="sH">0</b></span>
+  <span class="pill" id="pS">Simplified: off</span><span class="pill" id="pC">Contrast: off</span></div>
+  <ul id="log"><li class="empty">Nothing yet. Leave a field blank, type a bad email, or pause on a field for 6 seconds.</li></ul>
+  <p style="color:var(--muted)">Rules: 3 errors simplify the form. 5 signals (errors and hesitations) turn on high contrast.</p>
+</aside>
+</main>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+/* ===== Adaptive UX engine (plain JS, no libraries) ===== */
+const CFG={dwellMs:6000,simplifyAt:3,contrastAt:5};
+const S={errors:0,hes:0,simple:false,hc:false,per:{},t0:Date.now()};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rules={
+  name:v=>v.trim().length>=2||'Enter your full name (at least 2 letters).',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Use the format name@example.com.',
+  password:v=>(v.length>=8&&/\d/.test(v))||'Use 8 or more characters, including a number.',
+  confirm:v=>(v&&v===$('#password').value)||'This must match your password.',
+  terms:()=>$('#terms').checked||'Tick the box to accept the terms and conditions.'
+};
+function say(t){$('#live').textContent=t}
+function log(type,msg){
+  const ul=$('#log'); ul.querySelector('.empty')?.remove();
+  const li=document.createElement('li'), s=((Date.now()-S.t0)/1000).toFixed(1);
+  li.innerHTML='<b></b><small></small>'; li.firstChild.textContent=msg; li.lastChild.textContent=type+' · '+s+'s after page load';
+  ul.prepend(li);
+}
+function banner(t){const b=$('#banner'); b.textContent=t; b.classList.add('on'); say(t)}
+function sync(){
+  $('#sE').textContent=S.errors; $('#sH').textContent=S.hes;
+  $('#pS').textContent='Simplified: '+(S.simple?'on':'off'); $('#pS').classList.toggle('on',S.simple);
+  $('#pC').textContent='Contrast: '+(S.hc?'on':'off'); $('#pC').classList.toggle('on',S.hc);
+  $('#hcBtn').setAttribute('aria-pressed',S.hc);
+}
+function setContrast(on,auto){
+  S.hc=on; document.documentElement.classList.toggle('hc',on); sync();
+  if(on&&auto){log('Accessibility','High contrast switched on automatically');banner('We switched to high contrast to make this easier to read. You can turn it off with the High contrast button.')}
+}
+function check(){
+  if(!S.simple&&S.errors>=CFG.simplifyAt){
+    S.simple=true; document.body.classList.add('simple'); sync();
+    log('Adaptation','Optional fields hidden after '+S.errors+' errors');
+    banner('We’ve hidden the optional questions so you can finish faster.');
+  }
+  if(!S.hc&&S.errors+S.hes>=CFG.contrastAt) setContrast(true,true);
+}
+function validate(name,fromSubmit){
+  const wrap=$('[data-field="'+name+'"]'), inp=wrap.querySelector('input'), r=rules[name](inp.value);
+  if(r===true){wrap.classList.remove('bad','hint','strict');wrap.querySelector('.msg').textContent='';return true}
+  wrap.classList.add('bad'); wrap.querySelector('.msg').textContent=r;
+  S.errors++; S.per[name]=(S.per[name]||0)+1;
+  log('Error','Invalid '+name+' (attempt '+S.per[name]+')'+(fromSubmit?' on submit':''));
+  if(S.per[name]>=2){wrap.classList.add('strict','hint'); if(name==='password')log('Adaptation','Password rules shown after repeated errors')}
+  say(r); sync(); check(); return false;
+}
+/* hesitation: focused, idle, and field not yet valid */
+let timer=null,cur=null;
+function arm(name){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    const wrap=$('[data-field="'+name+'"]'); if(rules[name]($('#'+name).value)===true)return;
+    S.hes++; wrap.classList.add('hint');
+    log('Friction','Dwell time exceeded on “'+name+'” ('+CFG.dwellMs/1000+'s without progress)');
+    say('Need help with '+name+'? Look at the highlighted field.'); sync(); check();
+  },CFG.dwellMs);
+}
+Object.keys(rules).forEach(n=>{
+  const i=$('#'+n);
+  i.addEventListener('focus',()=>{cur=n;arm(n)});
+  ['input','change'].forEach(ev=>i.addEventListener(ev,()=>{arm(n); if(rules[n](i.value)===true){const w=i.closest('.f');w.classList.remove('bad','hint');w.querySelector('.msg').textContent=''}}));
+  i.addEventListener('blur',()=>{clearTimeout(timer); if(n!=='terms'&&(i.value!==''||S.per[n]))validate(n)});
+});
+$('#signup').addEventListener('submit',e=>{
+  e.preventDefault(); let ok=true;
+  Object.keys(rules).forEach(n=>{if(!validate(n,true))ok=false});
+  if(ok){$('#signup').style.display='none';$('#done').style.display='block';log('Success','Account created')}
+});
+$('#hcBtn').addEventListener('click',()=>setContrast(!S.hc,false));
+$('#reset').addEventListener('click',()=>location.reload());
+sync();
+</script>
+</body>
+</html>

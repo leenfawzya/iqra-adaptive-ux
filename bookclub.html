@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iqra اقرأ — Book Club</title>
+<style>
+:root{--bg:#cbdce1;--page:#e9eff1;--card:#fff;--ink:#17302f;--muted:#5d7273;--teal:#0b5a52;--sage:#6fa593;--navy:#1b3a3f;--on-sage:#fff;--gold:#d9a93b;--blue:#1479d8;--line:#9db4b8;--warn:#fff1c9;--warnline:#b88a12;--bad:#a63d2f}
+:root.hc{--bg:#000;--page:#111;--card:#000;--ink:#fff;--muted:#fff;--teal:#ffe600;--sage:#000;--navy:#000;--on-sage:#fff;--blue:#6cc2ff;--line:#fff;--warn:#000;--warnline:#ffe600;--bad:#ff9d9d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.phone{width:100%;max-width:390px;min-height:760px;background:var(--bg);border-radius:20px;border:1px solid var(--line);position:relative;display:flex;flex-direction:column;overflow:hidden}
+.scroll{padding:18px 20px 12px;flex:1}
+.logo{text-align:center}
+.logo svg{width:130px;height:auto}
+.logo b{display:block;font:700 30px Georgia,serif;color:var(--teal);margin-top:-6px}
+.logo span{font:11px Georgia,serif;color:var(--teal);letter-spacing:.05em}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:30px;padding:6px 14px;margin:22px 0 18px;border:2px solid transparent}
+.search:focus-within{border-color:var(--teal)}
+.search input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);min-height:36px;outline:0;min-width:0}
+.search button{background:none;border:0;font-size:18px;cursor:pointer;color:var(--ink);min-width:36px;min-height:36px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-weight:700}
+.sh a{font-weight:400;font-size:13px;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:16px;display:flex;gap:16px;border:2px solid transparent;transition:border-color .3s}
+.card.hint{border-color:var(--warnline);background:var(--warn)}
+.cover{border-radius:3px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 11px Georgia,serif;color:#fff;padding:4px}
+.next .cover{flex:0 0 64px;height:92px;background:linear-gradient(135deg,#6b5a2c,#2a3d2a)}
+.next h3{margin:0;font-size:17px}
+.next .by{font-size:12px;margin:0 0 6px}
+.meta{display:flex;gap:6px;font-size:13px;margin:2px 0;align-items:center}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tag{background:var(--sage);color:var(--on-sage);border-radius:20px;padding:6px 12px;font-size:12px}
+.join{background:var(--navy);color:#fff;border:0;border-radius:20px;padding:10px 20px;font:inherit;cursor:pointer;min-height:40px}
+:root.hc .join,:root.hc .tag,:root.hc .view{border:2px solid #fff}
+.join.pulse{animation:pulse 1.2s 3;box-shadow:0 0 0 3px var(--warnline)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.join.pulse{animation:none}}
+.club{background:var(--sage);color:var(--on-sage);border-radius:30px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.club div{text-align:center;font-size:13px}.club b{font-size:15px;font-weight:600;display:block}
+.view{background:var(--navy);color:#fff;border:0;border-radius:14px;padding:8px 12px;font:12px system-ui;cursor:pointer;min-height:36px}
+.row{display:flex;gap:8px;overflow-x:auto;background:var(--card);padding:6px;border-radius:4px}
+.row .cover{flex:0 0 74px;height:100px}
+.empty{display:none;background:var(--warn);border:2px solid var(--warnline);padding:10px 12px;border-radius:8px;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:2px solid var(--teal);background:transparent;color:var(--ink);border-radius:20px;padding:5px 12px;font:13px system-ui;cursor:pointer}
+nav{display:flex;justify-content:space-around;padding:14px 10px;font-weight:700;background:var(--bg);border-top:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:4px 8px}nav a.on{color:var(--blue)}
+#banner{display:none;background:var(--warn);border:2px solid var(--warnline);border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+#banner.on{display:block}
+.simple .more,.simple #popular .sh,.simple #row:not(.on){display:none}
+.modal{display:none;position:absolute;inset:0;background:rgba(40,55,58,.7);align-items:center;justify-content:center;padding:24px;z-index:5}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:30px;padding:26px 20px;text-align:center;width:100%}
+.ok{width:56px;height:56px;border-radius:50%;background:var(--teal);color:var(--card);font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.go{background:var(--teal);color:var(--card);border:0;border-radius:24px;padding:12px 26px;font:600 15px system-ui;cursor:pointer;margin-top:12px}
+:root.hc .go{color:#000}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+aside{width:100%;max-width:310px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}
+aside h2{font-size:16px;margin:0 0 8px}
+.stat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:2px 10px}.pill.on{border-color:var(--warnline);background:var(--warn);font-weight:700}
+#log{list-style:none;margin:0 0 10px;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#log li{padding:7px 9px;border-bottom:1px solid var(--line)}#log small{display:block;color:var(--muted)}
+.tools{display:flex;gap:8px}
+.tools button{flex:1;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px;font:13px system-ui;cursor:pointer}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+<div class="scroll">
+  <div class="logo" role="img" aria-label="Iqra Book Club logo">
+    <svg viewBox="0 0 130 80"><path d="M65 28 L65 72 M65 72 Q35 58 8 66 L8 30 Q35 22 65 36 Z" fill="#6fa593" stroke="#0b5a52" stroke-width="3"/><path d="M65 72 Q95 58 122 66 L122 30 Q95 22 65 36 Z" fill="#6fa593" stroke="#0b5a52" stroke-width="3"/><text x="65" y="40" text-anchor="middle" font-size="26" fill="#0b5a52" font-family="serif">اقرأ</text><path d="M72 4 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#d9a93b"/></svg>
+    <b>Book Club</b><span>Read • Discuss • Share</span>
+  </div>
+  <form class="search" id="sf" role="search"><span aria-hidden="true">☰</span><input id="q" type="search" placeholder="Search for a discussion…" aria-label="Search clubs and books" autocomplete="off"><button type="submit" aria-label="Search">🔍</button></form>
+  <div id="banner" role="status"></div>
+
+  <div class="sh"><span>Next Discussion</span><a href="#" class="more">See All ›</a></div>
+  <div class="card next" id="nextCard">
+    <div class="cover" aria-hidden="true">Pride &amp; Prejudice</div>
+    <div><h3>Pride &amp; Prejudice</h3><p class="by">Emily Henery</p>
+      <div class="meta">📅 Nov 15, 2026</div><div class="meta">🕖 7:00 PM</div>
+      <div class="btns"><span class="tag">🎥 Discussion · Online</span><button class="join" id="join">Join ›</button></div></div>
+  </div>
+
+  <div class="sh"><span>My Club</span><a href="#" class="more">See All ›</a></div>
+  <div class="club"><span aria-hidden="true" style="font-size:38px">👥</span><div>You’re part of<b>UQU Book Club</b>12 members</div><button class="view">View Club</button></div>
+
+  <div id="popular">
+    <div class="sh"><span>Popular Clubs</span><a href="#">See All ›</a></div>
+    <div class="row" id="row">
+      <div class="cover" data-t="trans technologies tech" style="background:#c99ab5">Trans Technologies</div>
+      <div class="cover" data-t="psychology differentiation science" style="background:#1d4b57">Psychology of Differentiation</div>
+      <div class="cover" data-t="quintet fantasy" style="background:#6a5a3a">Quintet</div>
+      <div class="cover" data-t="erased thriller" style="background:#0b0e18">Erased</div>
+    </div>
+    <div class="empty" id="empty" role="status"><b id="eq"></b> has no matches. Try a title, or pick one:
+      <div class="chips"><button class="chip" type="button">Quintet</button><button class="chip" type="button">Erased</button><button class="chip" type="button">Psychology</button></div></div>
+  </div>
+</div>
+<nav><a href="#">Home</a><a href="#">Search</a><a href="#" class="on" aria-current="page">Library</a><a href="#">Profile</a></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+  <div class="ok" aria-hidden="true">✓</div><b id="mt">You’ve joined</b><p style="margin:4px 0">Welcome to UQU Book Club</p><button class="go" id="go">Start Exploring</button></div></div>
+</div>
+
+<aside>
+  <h2>Live friction log</h2>
+  <div class="stat"><span class="pill">Errors: <b id="sE">0</b></span><span class="pill">Hesitations: <b id="sH">0</b></span><span class="pill" id="pS">Simplified: off</span><span class="pill" id="pC">Contrast: off</span></div>
+  <ul id="log"><li>Nothing yet. Search for “xyz”, tap quickly in one spot, or wait 6 seconds on the discussion card.</li></ul>
+  <div class="tools"><button id="hcBtn" aria-pressed="false">High contrast</button><button id="reset">Reset demo</button></div>
+  <p style="color:var(--muted)">3 errors simplify the page. 5 signals turn on high contrast.</p>
+</aside>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+/* ===== Adaptive UX engine (plain JS) ===== */
+const CFG={dwellMs:6000,simplifyAt:3,contrastAt:5,rageClicks:3,rageMs:1200};
+const S={errors:0,hes:0,simple:false,hc:false,t0:Date.now(),joined:false};
+const $=s=>document.querySelector(s);
+function say(t){$('#live').textContent=t}
+function log(type,msg){
+  const ul=$('#log'); if(!S.logged){ul.innerHTML='';S.logged=1}
+  const li=document.createElement('li'); li.innerHTML='<b></b><small></small>';
+  li.firstChild.textContent=msg; li.lastChild.textContent=type+' · '+((Date.now()-S.t0)/1000).toFixed(1)+'s after page load'; ul.prepend(li);
+}
+function banner(t){const b=$('#banner');b.textContent=t;b.classList.add('on');say(t)}
+function sync(){
+  $('#sE').textContent=S.errors;$('#sH').textContent=S.hes;
+  $('#pS').textContent='Simplified: '+(S.simple?'on':'off');$('#pS').classList.toggle('on',S.simple);
+  $('#pC').textContent='Contrast: '+(S.hc?'on':'off');$('#pC').classList.toggle('on',S.hc);
+  $('#hcBtn').setAttribute('aria-pressed',S.hc);
+}
+function setContrast(on,auto){
+  S.hc=on;document.documentElement.classList.toggle('hc',on);sync();
+  if(on&&auto){log('Accessibility','High contrast switched on automatically');banner('We switched to high contrast to make this easier to read. Turn it off in the log panel.')}
+}
+function check(){
+  if(!S.simple&&S.errors>=CFG.simplifyAt){
+    S.simple=true;$('#phone').classList.add('simple');sync();
+    log('Adaptation','Popular Clubs and “See All” links hidden after '+S.errors+' errors');
+    banner('We’ve hidden extra sections so the main steps are easier to find.');
+  }
+  if(!S.hc&&S.errors+S.hes>=CFG.contrastAt)setContrast(true,true);
+}
+function err(msg){S.errors++;log('Error',msg);sync();check()}
+/* 1. Search: no-result errors + hesitation */
+const covers=[...document.querySelectorAll('#row .cover')];
+function runSearch(){
+  const q=$('#q').value.trim().toLowerCase(); let n=0;
+  covers.forEach(c=>{const hit=!q||(c.dataset.t+' '+c.textContent.toLowerCase()).includes(q);c.style.display=hit?'':'none';if(hit)n++});
+  const nextHit=q&&'pride & prejudice emily henery'.includes(q);
+  const none=q&&!n&&!nextHit;
+  $('#empty').style.display=none?'block':'none';
+  if(none){$('#eq').textContent='“'+$('#q').value.trim()+'”';err('Search “'+q+'” returned no results');say('No results. Suggestions are shown.')}
+  else if(q&&!none)log('Search','Search “'+q+'” found a match');
+  $('#row').classList.toggle('on',!!q&&n>0);
+}
+$('#sf').addEventListener('submit',e=>{e.preventDefault();runSearch()});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{$('#q').value=c.textContent;log('Adaptation','Suggested search used');runSearch()}));
+/* 2. Dwell/hesitation timers */
+function dwell(el,ms,label,onFire,doneEvents){
+  let t=null;
+  const arm=()=>{clearTimeout(t);t=setTimeout(()=>{S.hes++;log('Friction','Dwell time exceeded: '+label+' ('+ms/1000+'s)');onFire();sync();check()},ms)};
+  const stop=()=>clearTimeout(t);
+  return {arm,stop};
+}
+const dCard=dwell(null,CFG.dwellMs,'Next Discussion without joining',()=>{
+  $('#nextCard').classList.add('hint');$('#join').classList.add('pulse');
+  log('Adaptation','Join button highlighted to reduce hesitation');say('Ready to join? The Join button is highlighted. You can leave anytime.');
+});
+const dSearch=dwell(null,CFG.dwellMs,'search box with no query',()=>{
+  const e=$('#empty');e.style.display='block';$('#eq').textContent='Not sure what to look for?';
+  log('Adaptation','Suggested searches shown');
+});
+$('#nextCard').addEventListener('pointerenter',()=>{if(!S.joined)dCard.arm()});
+$('#nextCard').addEventListener('focusin',()=>{if(!S.joined)dCard.arm()});
+$('#nextCard').addEventListener('pointerleave',dCard.stop);
+$('#q').addEventListener('focus',()=>{if(!$('#q').value)dSearch.arm()});
+$('#q').addEventListener('input',()=>{dSearch.stop()});
+$('#q').addEventListener('blur',dSearch.stop);
+if(!window.PointerEvent){}
+/* touch screens: start card timer on page load as a fallback */
+if(matchMedia('(hover:none)').matches)dCard.arm();
+/* 3. Frustration: rapid repeated taps in one spot */
+const taps=[];
+document.addEventListener('click',e=>{
+  const now=Date.now();taps.push({t:now,x:e.clientX,y:e.clientY});
+  while(taps.length&&now-taps[0].t>CFG.rageMs)taps.shift();
+  const near=taps.filter(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<40);
+  if(near.length>=CFG.rageClicks){taps.length=0;err('Rapid repeated taps detected (possible frustration)')}
+},true);
+/* 4. Join flow */
+$('#join').addEventListener('click',()=>{
+  S.joined=true;dCard.stop();$('#nextCard').classList.remove('hint');$('#join').classList.remove('pulse');
+  $('#join').textContent='Joined ✓';$('#modal').classList.add('on');$('#go').focus();log('Success','Joined the discussion');
+});
+$('#go').addEventListener('click',()=>{$('#modal').classList.remove('on');$('#join').focus()});
+$('#hcBtn').addEventListener('click',()=>setContrast(!S.hc,false));
+$('#reset').addEventListener('click',()=>location.reload());
+sync();
+</script>
+</body>
+</html>
